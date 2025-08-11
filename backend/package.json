@@ -1,0 +1,35 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npx dotenv -e .env -- sh -c 'nodemon src/server.js'",
+    "start": "npx dotenv -e .env -- sh -c 'node src/server.js'",
+    "db:migrate": "npx dotenv -e .env -- sh -c 'psql \"$DATABASE_URL\" -f src/db/create_tables.sql'",
+    "db:seed": "npx dotenv -e .env -- sh -c 'node src/db/seed_products.js'",
+    "db:reset": "npm run db:migrate && npm run db:seed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "joi": "^18.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.1",
+    "multer": "^2.0.2",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "dotenv-cli": "^10.0.0",
+    "eslint": "^9.33.0",
+    "nodemon": "^3.1.10",
+    "prettier": "^3.6.2"
+  }
+}
